@@ -63,14 +63,57 @@ public class MyDate {
     }
 
     public void setDay(int day) {
+
+        if (day < 1 || day > 31) {
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
+        }
+
+        if (month == Months.APRIL || month == Months.JUNE
+                || month == Months.SEPTEMBER || month == Months.NOVEMBER) {
+
+            if (day > 30) {
+                throw new IllegalArgumentException(ERR_INVALID_DAY);
+            }
+        }
+
+        if (month == Months.FEBRUARY) {
+            if (day > 29 || (day == 29 && !isBisiestoYear(year))) {
+                throw new IllegalArgumentException(ERR_INVALID_DAY);
+            }
+        }
+
         this.day = day;
     }
 
     public void setMonth(Months month) {
+
+        if (month == null) {
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
+        }
+
+        if (month == Months.APRIL || month == Months.JUNE
+                || month == Months.SEPTEMBER || month == Months.NOVEMBER) {
+
+            if (day > 30) {
+                throw new IllegalArgumentException(ERR_INVALID_MONTH);
+            }
+        }
+
+        if (month == Months.FEBRUARY) {
+            if (day > 29 || (day == 29 && !isBisiestoYear(year))) {
+                throw new IllegalArgumentException(ERR_INVALID_MONTH);
+            }
+        }
+
         this.month = month;
     }
 
     public void setYear(int year) {
+
+        if (month == Months.FEBRUARY && day == 29 && !isBisiestoYear(year)) {
+            throw new IllegalArgumentException(ERR_INVALID_YEAR);
+        }
+
         this.year = year;
     }
 
