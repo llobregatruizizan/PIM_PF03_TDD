@@ -12,9 +12,36 @@ public class MyDate {
     private int year;
 
     public MyDate(int day, Months month, int year) {
+
+        if (day < 1 || day > 31) {
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
+        }
+
+        if (month == null) {
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
+        }
+
+        if (month == Months.APRIL || month == Months.JUNE
+                || month == Months.SEPTEMBER || month == Months.NOVEMBER) {
+
+            if (day > 30) {
+                throw new IllegalArgumentException(ERR_INVALID_DATE);
+            }
+        }
+        if (month == Months.FEBRUARY) {
+            if (day > 29 || (day == 29 && !isBisiestoYear(year))) {
+                throw new IllegalArgumentException(ERR_INVALID_DATE);
+            }
+        }
+
+
         this.day = day;
         this.month = month;
         this.year = year;
+    }
+
+    private boolean isBisiestoYear(int year) {
+        return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
     }
 
     public MyDate() {
